@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false, mobileMenu: false, currency: 'EUR', language: 'EN' }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBudget Airlines - Book Cheap Flights Online</title>
+    <meta name="description" content="Book cheap flights to Europe and beyond. Best prices guaranteed. Fly with SkyBudget Airlines.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        sky: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Top Banner -->
+    <div class="bg-primary-600 text-white py-2 text-xs sm:text-sm">
+        <div class="container mx-auto px-4 text-center">
+            <span class="font-semibold"><i class="fas fa-bolt mr-2"></i>FLASH SALE! Save up to 50% on selected routes - Book Now!</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-3 sm:py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="bg-sky-600 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center">
+                        <i class="fas fa-plane text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-2xl font-bold text-sky-600">SkyBudget</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 hidden sm:block">Always Getting Better</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-sky-600 font-medium">Book</a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-sky-600 font-medium">Check-in</a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-sky-600 font-medium">My Bookings</a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-sky-600 font-medium">Help</a>
+                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-sky-600 font-medium">More</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Language/Currency -->
+                    <div class="hidden md:flex items-center space-x-2">
+                        <select x-model="language" class="bg-gray-100 dark:bg-gray-700 border-0 rounded px-2 py-1 text-sm">
+                            <option>EN</option>
+                            <option>FR</option>
+                            <option>ES</option>
+                            <option>DE</option>
+                        </select>
+                        <select x-model="currency" class="bg-gray-100 dark:bg-gray-700 border-0 rounded px-2 py-1 text-sm">
+                            <option>EUR</option>
+                            <option>GBP</option>
+                            <option>USD</option>
+                        </select>
+                    </div>
+
+                    <!-- Login -->
+                    <a href="#" class="hidden sm:flex items-center space-x-1 text-sky-600 hover:text-sky-700 font-medium">
+                        <i class="fas fa-user"></i>
+                        <span>Log in</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-gray-700 dark:text-gray-300 p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenu" x-cloak class="lg:hidden pb-4 border-t dark:border-gray-700">
+                <a href="#" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-sky-600">Book</a>
+                <a href="#" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-sky-600">Check-in</a>
+                <a href="#" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-sky-600">My Bookings</a>
+                <a href="#" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-sky-600">Help</a>
+                <a href="#" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-sky-600">More</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search -->
+    <section class="gradient-bg text-white py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-center">Find Your Next Adventure</h1>
+                <p class="text-lg sm:text-xl mb-8 text-center opacity-90">Book cheap flights to 200+ destinations across Europe and beyond</p>
+
+                <!-- Flight Search Widget -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-4 sm:p-8" x-data="flightSearch()">
+                    <!-- Trip Type Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-6 border-b border-gray-200 dark:border-gray-700 pb-4">
+                        <button @click="tripType = 'return'" 
+                                :class="tripType === 'return' ? 'bg-sky-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'"
+                                class="px-4 sm:px-6 py-2 rounded-lg font-semibold transition">
+                            <i class="fas fa-sync-alt mr-2"></i>Return
+                        </button>
+                        <button @click="tripType = 'oneway'" 
+                                :class="tripType === 'oneway' ? 'bg-sky-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'"
+                                class="px-4 sm:px-6 py-2 rounded-lg font-semibold transition">
+                            <i class="fas fa-arrow-right mr-2"></i>One Way
+                        </button>
+                        <button @click="tripType = 'multicity'" 
+                                :class="tripType === 'multicity' ? 'bg-sky-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'"
+                                class="px-4 sm:px-6 py-2 rounded-lg font-semibold transition">
+                            <i class="fas fa-route mr-2"></i>Multi-city
+                        </button>
+                    </div>
+
+                    <!-- Search Form -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <!-- From -->
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                <i class="fas fa-plane-departure mr-1 text-sky-600"></i>From
+                            </label>
+                            <input type="text" 
+                                   x-model="from"
+                                   placeholder="Departure airport"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent">
+                        </div>
+
+                        <!-- Swap Button (Desktop) -->
+                        <div class="hidden lg:flex items-end justify-center pb-3">
+                            <button @click="swapAirports()" class="bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-400 w-10 h-10 rounded-full hover:bg-sky-200 dark:hover:bg-sky-800 transition">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+
+                        <!-- To -->
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                <i class="fas fa-plane-arrival mr-1 text-sky-600"></i>To
+                            </label>
+                            <input type="text" 
+                                   x-model="to"
+                                   placeholder="Arrival airport"
+                                   class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent">
+                        </div>
+
+                        <!-- Dates -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    <i class="fas fa-calendar mr-1 text-sky-600"></i>Departure
+                                </label>
+                                <input type="date" 
+                                       x-model="departureDate"
+                                       class="w-full px-3 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent text-sm">
+                            </div>
+                            <div x-show="tripType === 'return'">
+                                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    <i class="fas fa-calendar mr-1 text-sky-600"></i>Return
+                                </label>
+                                <input type="date" 
+                                       x-model="returnDate"
+                                       class="w-full px-3 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Passengers & Class -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                <i class="fas fa-users mr-1 text-sky-600"></i>Passengers
+                            </label>
+                            <select x-model="passengers" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-600">
+                                <option>1 Adult</option>
+                                <option>2 Adults</option>
+                                <option>3 Adults</option>
+                                <option>4 Adults</option>
+                                <option>1 Adult, 1 Child</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>2 Adults, 2 Children</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-end">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" x-model="directFlights" class="w-5 h-5 text-sky-600 border-gray-300 rounded focus:ring-sky-600">
+                                <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Direct flights only</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <button @click="searchFlights()" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-4 px-8 rounded-xl transition transform hover:scale-105 shadow-lg text-lg">
+                        <i class="fas fa-search mr-2"></i>Search Flights
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="py-12 sm:py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Popular Destinations</h2>
+                <p class="text-gray-600 dark:text-gray-400">Discover our most popular routes with unbeatable prices</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Destination Card 1 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=400&fit=crop" alt="Paris" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Paris</h3>
+                        <p class="text-sm mb-3">Flights from</p>
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-3xl font-bold">€29.99</span>
+                            <span class="text-sm line-through opacity-70">€59.99</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        50% OFF
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1543832923-44667a44c804?w=500&h=400&fit=crop" alt="Barcelona" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Barcelona</h3>
+                        <p class="text-sm mb-3">Flights from</p>
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-3xl font-bold">€24.99</span>
+                            <span class="text-sm line-through opacity-70">€49.99</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        POPULAR
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=500&h=400&fit=crop" alt="London" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">London</h3>
+                        <p class="text-sm mb-3">Flights from</p>
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-3xl font-bold">€34.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=500&h=400&fit=crop" alt="Rome" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Rome</h3>
+                        <p class="text-sm mb-3">Flights from</p>
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-3xl font-bold">€27.99</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        NEW ROUTE
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Why Fly with SkyBudget?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-sky-100 dark:bg-sky-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tags text-sky-600 dark:text-sky-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-900 dark:text-white">Lowest Prices</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We guarantee the lowest fares in Europe</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-sky-100 dark:bg-sky-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-sky-600 dark:text-sky-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-900 dark:text-white">On-Time Performance</h3>
+                    <p class="text-gray-600 dark:text-gray-400">95% of flights arrive on schedule</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-sky-100 dark:bg-sky-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-route text-sky-600 dark:text-sky-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-900 dark:text-white">200+ Destinations</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Fly to over 200 destinations worldwide</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-sky-100 dark:bg-sky-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-sky-600 dark:text-sky-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-900 dark:text-white">Mobile Check-in</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Skip the queue with our mobile app</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Special Offers</h2>
+                <p class="text-gray-600 dark:text-gray-400">Limited time deals you don't want to miss</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Offer 1 -->
+                <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="inline-block bg-white/20 px-4 py-2 rounded-full text-sm font-bold mb-4">
+                            LIMITED TIME
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Summer Sale</h3>
+                        <p class="text-lg mb-6">Save up to 50% on flights to sunny destinations</p>
+                        <button class="bg-white text-orange-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                            Book Now <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="absolute right-0 top-0 h-full w-1/3 opacity-20">
+                        <i class="fas fa-sun text-white text-9xl"></i>
+                    </div>
+                </div>
+
+                <!-- Offer 2 -->
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="inline-block bg-white/20 px-4 py-2 rounded-full text-sm font-bold mb-4">
+                            EXCLUSIVE
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Weekend Getaways</h3>
+                        <p class="text-lg mb-6">Fly Friday, return Sunday from just €39</p>
+                        <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                            Explore <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="absolute right-0 top-0 h-full w-1/3 opacity-20">
+                        <i class="fas fa-plane text-white text-9xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Top Routes</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-sky-400 transition">London to Paris</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Dublin to Barcelona</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Berlin to Rome</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Madrid to London</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Amsterdam to Prague</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Customer Service</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-sky-400 transition">Help Centre</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Manage Booking</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Flight Status</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">About SkyBudget</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-sky-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Press Room</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Corporate</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Investors</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Follow Us</h3>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="bg-gray-800 hover:bg-sky-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-sky-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-sky-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-sky-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-sm text-gray-400">Download our app</p>
+                    <div class="flex space-x-2 mt-3">
+                        <a href="#" class="inline-block">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/200px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" class="h-10">
+                        </a>
+                        <a href="#" class="inline-block">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/200px-Google_Play_Store_badge_EN.svg.png" alt="Google Play" class="h-10">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 SkyBudget Airlines. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center space-x-4 mt-4">
+                    <a href="#" class="hover:text-sky-400 transition">Terms & Conditions</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-sky-400 transition">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-sky-400 transition">Cookie Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-sky-400 transition">Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Alpine.js Flight Search Logic -->
+    <script>
+        function flightSearch() {
+            return {
+                tripType: 'return',
+                from: '',
+                to: '',
+                departureDate: '',
+                returnDate: '',
+                passengers: '1 Adult',
+                directFlights: false,
+                
+                swapAirports() {
+                    [this.from, this.to] = [this.to, this.from];
+                },
+                
+                searchFlights() {
+                    if (!this.from || !this.to || !this.departureDate) {
+                        alert('Please fill in all required fields');
+                        return;
+                    }
+                    alert(`Searching flights from ${this.from} to ${this.to}...`);
+                    // Here you would redirect to search results page
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

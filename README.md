@@ -1,60 +1,39 @@
-# Gilanis Distributor's - Wholesale E-Commerce Website
+﻿# Gilanis Distributor's - Wholesale Website
 
-A modern, responsive wholesale distribution website for Gilanis Distributor's, built with HTML5, Tailwind CSS, and Alpine.js.
+Responsive static wholesale catalog built with HTML, Tailwind CSS via CDN, Alpine.js and Font Awesome.
 
-## Features
+## Pages and shared files
 
-- 🏠 **Home Page** - Hero banner, category grid, featured products
-- 🛒 **Shop Page** - Product catalog with filters and sorting
-- 📦 **Product Detail Page** - Detailed product information with bulk pricing tiers
-- 🧮 **Pricing Calculator** - Interactive wholesale price calculator
-- 🛍️ **Shopping Cart** - Full cart functionality
-- 📱 **Fully Responsive** - Mobile, tablet, and desktop optimized
-- 🌓 **Dark Mode** - Toggle between light and dark themes
-- 💬 **WhatsApp Integration** - Direct ordering via WhatsApp
+- index.html - Homepage, ordering information and WhatsApp quote form
+- shop.html - Catalog search, category/brand/price filters, stock and tier filters, sorting
+- product.html - Product details loaded by ?id=...
+- calculator.html - Quantity-based tier calculator
+- cart.html - LocalStorage cart and quantity controls
+- checkout.html - Customer details and WhatsApp order summary
+- products.js - Shared catalog and tier prices
+- cart.js - Shared cart and dark-mode persistence
+- app.js - Alpine page helpers
+- site.css - Shared softer controls, focus styles, smooth scrolling and page transitions
+- images/products/product-placeholder.svg - Product image fallback
 
-## Business
+## Business details shown on the site
 
-**Gilanis Distributor's** - Leading wholesale distributor of:
-- Cooking Oils (Rina, Salit, Pika)
-- Rice & Grains (Basmati, Pishori)
-- Flour (Maize, Wheat)
-- Energy Drinks (Red Bull, Predator)
-- Detergents & Soaps (Sunlight, Jik, Menengai)
+Gilanis Distributor's is based at Sigona, behind Golf Club, Kikuyu, Kenya. The site shows the supplied phone number, email, opening hours, minimum order, payment methods and delivery rules.
 
-📍 Location: Sigona, Behind Golf Club, Kikuyu, Kenya
-📞 Phone: +254 700 000 000
-📧 Email: info@gilanis.co.ke
+## Before publishing
 
-## Tech Stack
+- Confirm the product base prices and bulk tiers in products.js.
+- Add real product and warehouse photos at the paths marked in the code.
+- Fill in the confirmed SKU and stock details in products.js.
+- Add the M-Pesa Paybill number, account instructions and bank payment details to checkout.
+- Confirm whether the delivery fee rule is exactly as shown.
+
+This is a static site. It does not process payments or store submitted orders; checkout prepares a WhatsApp message for the customer to send.
+
+## Tech stack
 
 - HTML5
-- Tailwind CSS (via CDN)
-- Alpine.js (via CDN)
-- Font Awesome Icons
-
-## Pages
-
-1. **index.html** - Home/Landing page
-2. **shop.html** - Product catalog
-3. **product.html** - Product detail page
-4. **calculator.html** - Wholesale pricing calculator
-5. **cart.html** - Shopping cart
-6. **checkout.html** - Checkout page (to be completed)
-7. **about.html** - About us (to be completed)
-8. **gallery.html** - Gallery (to be completed)
-9. **contact.html** - Contact page (to be completed)
-
-## Deployment
-
-Deploy to Vercel:
-
-```bash
-vercel
-```
-
-Or push to GitHub and connect to Vercel for automatic deployments.
-
-## License
-
-© 2024 Gilanis Distributor's. All rights reserved.
+- Tailwind CSS via CDN
+- Alpine.js via CDN
+- Font Awesome
+- Plain JavaScript

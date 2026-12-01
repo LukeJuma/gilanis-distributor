@@ -1,0 +1,97 @@
+/* Shared visual polish: softer controls, consistent motion, smooth scrolling and page transitions. */
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  --gilanis-red: #b91c1c;
+  --gilanis-red-dark: #991b1b;
+  --gilanis-focus: #f59e0b;
+}
+
+html.dark { color-scheme: dark; }
+body { scroll-behavior: smooth; }
+
+/* Buttons and button links use one softer, pill-shaped treatment throughout. */
+button,
+a[class*="rounded-lg"],
+a[class*="rounded-xl"][class*="bg-primary-"],
+a[class*="rounded-xl"][class*="bg-green-"] {
+  border-radius: 9999px !important;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+    box-shadow 220ms ease, transform 220ms ease;
+}
+
+button:hover:not(:disabled),
+a[class*="rounded-lg"]:hover,
+a[class*="rounded-xl"][class*="bg-primary-"]:hover,
+a[class*="rounded-xl"][class*="bg-green-"]:hover {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled),
+a[class*="rounded-lg"]:active,
+a[class*="rounded-xl"][class*="bg-primary-"]:active,
+a[class*="rounded-xl"][class*="bg-green-"]:active {
+  transform: translateY(0);
+}
+
+button[class*="bg-primary-"],
+a[class*="bg-primary-"],
+button[class*="bg-green-"],
+a[class*="bg-green-"] {
+  box-shadow: 0 5px 14px rgb(127 29 29 / 12%);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 14px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gilanis-focus);
+  outline-offset: 3px;
+}
+
+header nav a:not([aria-label]),
+footer a {
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+article,
+aside,
+section > div > article {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+/* Native same-origin navigation transitions gracefully slide between site pages. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+  animation: gilanis-slide-out 180ms ease both;
+}
+::view-transition-new(root) {
+  animation: gilanis-slide-in 240ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes gilanis-slide-in {
+  from { opacity: .75; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes gilanis-slide-out {
+  to { opacity: .8; transform: translateX(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  @view-transition { navigation: none; }
+}
